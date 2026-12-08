@@ -27,6 +27,7 @@ output folder. GPU analyses need the TabPFN environment; analyses that krige nee
 | E21 | Other sampling designs, chosen among the measured locations: grid, stratified, clustered and targeted samples (GPU) | `plan_E21.md` | `report11.txt`, `report11.csv` | `tab_designs`; the exploratory section of the Results; limitations; table of estimators |
 | E22 | Zones formed from covariates (k-means of their principal components) on the study's splits (CPU and R) | `plan_E22.md` | `report12.txt`, `report12.csv` | `tab_covzones`; the exploratory section of the Results; limitations; table of estimators |
 | E23 | Zones formed from the soil property (k-means of each location's mean of the property at its four nearest other locations) on the study's splits (CPU and R) | `plan_E23.md` | `report13.txt`, `report13.csv` | `tab_covzones` (panel b); the exploratory section of the Results; Discussion; limitations; table of estimators; abstract; conclusions |
+| E24 | Two, three and six compact zones per field in place of four, on the study's splits; the zones of all four numbers in one pass per split (CPU and R) | `plan_E24.md` | `report14.txt`, `report14.csv` | `tab_zonenumbers`; the exploratory section of the Results; appendix of results |
 
 ## Commands
 
@@ -101,6 +102,12 @@ python -m experiments.exploratory.property_zones zones --out OUT
 python -m experiments.exploratory.property_zones check --out OUT --study-rows $ST/rows --variants $ST/variants
 python -m experiments.exploratory.property_zones rows --out OUT --workers 12
 python -m experiments.exploratory.property_zones report --out OUT --study-rows $ST/rows --variants $ST/variants
+
+# E24 (CPU and R, about 1 h with 8 workers; zones and check 2, check 1, then the rows and the report, which starts with checks 4 and 3)
+python -m experiments.exploratory.zone_numbers zones --out OUT
+python -m experiments.exploratory.zone_numbers check --out OUT --study-rows $ST/rows
+python -m experiments.exploratory.zone_numbers rows --out OUT --workers 8
+python -m experiments.exploratory.zone_numbers report --out OUT --study-rows $ST/rows
 ```
 
 - `report_once.txt` and `report_once_gp1.txt` are `OUT/report_once/report.txt` and `OUT/report_once_gp1/report.txt`.

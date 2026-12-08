@@ -1,0 +1,434 @@
+=== E24 check 1: the field and four-zone rows of this module, computed in one pass with the zones of the other numbers (16 block names in all), against the stored rows ===
+  TabPFN-GP          60 of 60 stored blocks matched (60 new); largest relative difference in M or V 1.72e-13
+  Shared-error-only  60 of 60 stored blocks matched (60 new); largest relative difference in M or V 1.89e-13
+  TabPFN             60 of 60 stored blocks matched (60 new); largest relative difference in M or V 3.56e-13
+  TabPFN-KpR         60 of 60 stored blocks matched (60 new); largest relative difference in M or V 6.36e-13
+  Block RK           60 of 60 stored blocks matched (60 new); largest relative difference in M or V 2.38e-13
+  WH                 60 of 60 stored blocks matched (60 new); largest relative difference in M or V 4.48e-13
+  Sample mean        54 of 54 stored blocks matched (54 new); largest relative difference in M or V 8.08e-14
+check 1 passed (largest 6.36e-13)
+
+=== E24 zones and check 2 by field (docs/exploratory/plan_E24.md) ===
+field, K: zone sizes (all locations); zones never evaluated (fewer than 3 locations); per property the share of its variance between zones
+  SOIL250 K=2: sizes 130/120; SOC 0.061; Clay 0.148; pH 0.002
+  SOIL250 K=3: sizes 90/80/80; SOC 0.108; Clay 0.179; pH 0.001
+  SOIL250 K=4: sizes 60/70/60/60; SOC 0.115; Clay 0.180; pH 0.007
+  SOIL250 K=6: sizes 45/37/43/45/43/37; SOC 0.204; Clay 0.460; pH 0.465
+  SOJA98 K=2: sizes 128/128; SOC 0.008; pH 0.007
+  SOJA98 K=3: sizes 74/109/73; SOC 0.100; pH 0.059
+  SOJA98 K=4: sizes 64/64/64/64; SOC 0.346; pH 0.287
+  SOJA98 K=6: sizes 40/39/45/47/44/41; SOC 0.363; pH 0.320
+  DK_EST K=2: sizes 23/22; SOC 0.398; Clay 0.035
+  DK_EST K=3: sizes 12/18/15; SOC 0.443; Clay 0.280
+  DK_EST K=4: sizes 11/13/11/10; SOC 0.630; Clay 0.165
+  DK_EST K=6: sizes 9/7/9/6/6/8; SOC 0.655; Clay 0.497
+  DK_FAA K=2: sizes 48/45; SOC 0.218; Clay 0.038
+  DK_FAA K=3: sizes 24/39/30; SOC 0.152; Clay 0.054
+  DK_FAA K=4: sizes 22/26/21/24; SOC 0.125; Clay 0.107
+  DK_FAA K=6: sizes 16/16/13/17/15/16; SOC 0.305; Clay 0.162
+  DK_JYN K=2: sizes 48/40; SOC 0.218; Clay 0.111
+  DK_JYN K=3: sizes 37/25/26; SOC 0.230; Clay 0.115
+  DK_JYN K=4: sizes 24/24/20/20; SOC 0.187; Clay 0.247
+  DK_JYN K=6: sizes 16/16/16/16/12/12; SOC 0.339; Clay 0.390
+  DK_SIL K=2: sizes 30/30; SOC 0.145; Clay 0.621
+  DK_SIL K=3: sizes 20/20/20; SOC 0.461; Clay 0.432
+  DK_SIL K=4: sizes 15/15/15/15; SOC 0.419; Clay 0.636
+  DK_SIL K=6: sizes 11/11/9/11/7/11; SOC 0.448; Clay 0.450
+  DK_VIN K=2: sizes 144/136; SOC 0.008; Clay 0.000
+  DK_VIN K=3: sizes 79/122/79; SOC 0.024; Clay 0.152
+  DK_VIN K=4: sizes 70/70/74/66; SOC 0.059; Clay 0.321
+  DK_VIN K=6: sizes 49/44/49/41/49/48; SOC 0.278; Clay 0.377
+  NI_BRA K=2: sizes 11/27; SOC 0.294; Clay 0.273; pH 0.144
+  NI_BRA K=3: sizes 11/12/15; SOC 0.553; Clay 0.350; pH 0.145
+  NI_BRA K=4: sizes 11/7/9/11; SOC 0.527; Clay 0.292; pH 0.119
+  NI_BRA K=6: sizes 5/8/6/5/6/8; SOC 0.688; Clay 0.407; pH 0.219
+  NI_MAR K=2: sizes 15/22; SOC 0.020; Clay 0.024; pH 0.115
+  NI_MAR K=3: sizes 10/14/13; SOC 0.020; Clay 0.208; pH 0.190
+  NI_MAR K=4: sizes 11/10/7/9; SOC 0.099; Clay 0.205; pH 0.156
+  NI_MAR K=6: sizes 8/6/5/6/6/6; SOC 0.217; Clay 0.396; pH 0.186
+  TR_CIH K=2: sizes 41/39; SOC 0.371; Clay 0.009; pH 0.017
+  TR_CIH K=3: sizes 30/25/25; SOC 0.231; Clay 0.216; pH 0.163
+  TR_CIH K=4: sizes 21/20/19/20; SOC 0.415; Clay 0.245; pH 0.186
+  TR_CIH K=6: sizes 10/11/15/17/14/13; SOC 0.293; Clay 0.422; pH 0.261
+  TR_KAD K=2: sizes 40/40; SOC 0.154; Clay 0.000; pH 0.100
+  TR_KAD K=3: sizes 29/25/26; SOC 0.203; Clay 0.004; pH 0.172
+  TR_KAD K=4: sizes 19/26/18/17; SOC 0.216; Clay 0.022; pH 0.276
+  TR_KAD K=6: sizes 13/15/14/13/12/13; SOC 0.317; Clay 0.102; pH 0.318
+  TR_KAR K=2: sizes 36/43; SOC 0.006; Clay 0.001; pH 0.002
+  TR_KAR K=3: sizes 24/27/28; SOC 0.128; Clay 0.122; pH 0.096
+  TR_KAR K=4: sizes 18/23/21/17; SOC 0.043; Clay 0.043; pH 0.265
+  TR_KAR K=6: sizes 13/11/13/14/15/13; SOC 0.194; Clay 0.220; pH 0.235
+  TR_KAT K=2: sizes 40/40; SOC 0.070; Clay 0.066; pH 0.007
+  TR_KAT K=3: sizes 26/22/32; SOC 0.113; Clay 0.085; pH 0.178
+  TR_KAT K=4: sizes 19/21/20/20; SOC 0.071; Clay 0.262; pH 0.190
+  TR_KAT K=6: sizes 13/14/13/14/13/13; SOC 0.313; Clay 0.343; pH 0.197
+  PO_NE K=2: sizes 72/72; SOC 0.050
+  PO_NE K=3: sizes 41/55/48; SOC 0.023
+  PO_NE K=4: sizes 28/46/29/41; SOC 0.079
+  PO_NE K=6: sizes 19/23/24/23/28/27; SOC 0.336
+  PO_RS K=2: sizes 119/106; SOC 0.001
+  PO_RS K=3: sizes 73/79/73; SOC 0.041
+  PO_RS K=4: sizes 63/47/67/48; SOC 0.057
+  PO_RS K=6: sizes 40/41/41/33/36/34; SOC 0.081
+  PO_PT K=2: sizes 38/54; SOC 0.006
+  PO_PT K=3: sizes 33/27/32; SOC 0.032
+  PO_PT K=4: sizes 24/21/26/21; SOC 0.062
+  PO_PT K=6: sizes 16/17/15/14/17/13; SOC 0.086
+  PO_DG K=2: sizes 48/49; SOC 0.053
+  PO_DG K=3: sizes 28/39/30; SOC 0.060
+  PO_DG K=4: sizes 25/26/23/23; SOC 0.102
+  PO_DG K=6: sizes 18/15/16/16/15/17; SOC 0.069
+  PO_MC K=2: sizes 27/25; SOC 0.119
+  PO_MC K=3: sizes 20/16/16; SOC 0.147
+  PO_MC K=4: sizes 9/13/14/16; SOC 0.118
+  PO_MC K=6: sizes 8/11/11/7/8/7; SOC 0.358
+  PO_BR K=2: sizes 18/42; SOC 0.083
+  PO_BR K=3: sizes 27/13/20; SOC 0.101
+  PO_BR K=4: sizes 10/21/15/14; SOC 0.131
+  PO_BR K=6: sizes 11/18/10/12/6/3; SOC 0.202
+  PO_RD K=2: sizes 120/128; SOC 0.012
+  PO_RD K=3: sizes 84/80/84; SOC 0.044
+  PO_RD K=4: sizes 62/60/66/60; SOC 0.040
+  PO_RD K=6: sizes 44/36/42/42/41/43; SOC 0.076
+  PO_RT K=2: sizes 118/127; SOC 0.036
+  PO_RT K=3: sizes 65/71/109; SOC 0.204
+  PO_RT K=4: sizes 58/60/65/62; SOC 0.334
+  PO_RT K=6: sizes 42/45/42/38/38/40; SOC 0.392
+  NX_ON K=2: sizes 337/503; SOC 0.001
+  NX_ON K=3: sizes 255/292/293; SOC 0.147
+  NX_ON K=4: sizes 277/141/182/240; SOC 0.175
+  NX_ON K=6: sizes 123/122/164/195/142/94; SOC 0.312
+  NX_CZK K=2: sizes 34/46; SOC 0.034; Clay 0.037
+  NX_CZK K=3: sizes 34/24/22; SOC 0.040; Clay 0.097
+  NX_CZK K=4: sizes 22/16/24/18; SOC 0.083; Clay 0.152
+  NX_CZK K=6: sizes 18/14/21/8/16/3; SOC 0.217; Clay 0.215
+  NX_CZN K=2: sizes 54/25; SOC 0.000; Clay 0.004
+  NX_CZN K=3: sizes 15/19/45; SOC 0.001; Clay 0.006
+  NX_CZN K=4: sizes 33/19/6/21; SOC 0.078; Clay 0.006
+  NX_CZN K=6: sizes 19/19/7/19/6/9; SOC 0.097; Clay 0.011
+  NX_CZP K=2: sizes 54/26; SOC 0.029; Clay 0.012
+  NX_CZP K=3: sizes 28/27/25; SOC 0.035; Clay 0.026
+  NX_CZP K=4: sizes 22/23/20/15; SOC 0.067; Clay 0.034
+  NX_CZP K=6: sizes 14/13/15/16/13/9; SOC 0.067; Clay 0.082
+  NX_CZU K=2: sizes 45/34; SOC 0.059; Clay 0.015
+  NX_CZU K=3: sizes 37/32/10; SOC 0.117; Clay 0.409
+  NX_CZU K=4: sizes 28/32/10/9; SOC 0.301; Clay 0.424
+  NX_CZU K=6: sizes 15/21/10/9/11/13; SOC 0.310; Clay 0.427
+  NX_IT1 K=2: sizes 20/20; SOC 0.045
+  NX_IT1 K=3: sizes 12/16/12; SOC 0.046
+  NX_IT1 K=4: sizes 10/10/10/10; SOC 0.060
+  NX_IT1 K=6: sizes 8/7/8/5/5/7; SOC 0.120
+  NX_IT2 K=2: sizes 20/20; SOC 0.010
+  NX_IT2 K=3: sizes 12/12/16; SOC 0.092
+  NX_IT2 K=4: sizes 8/10/12/10; SOC 0.060
+  NX_IT2 K=6: sizes 7/7/8/5/6/7; SOC 0.168
+  NX_IT3 K=2: sizes 20/20; SOC 0.011
+  NX_IT3 K=3: sizes 12/16/12; SOC 0.174
+  NX_IT3 K=4: sizes 8/10/12/10; SOC 0.161
+  NX_IT3 K=6: sizes 7/8/5/6/7/7; SOC 0.276
+  NX_CAF K=2: sizes 85/89; pH 0.000
+  NX_CAF K=3: sizes 56/56/62; pH 0.007
+  NX_CAF K=4: sizes 47/38/48/41; pH 0.008
+  NX_CAF K=6: sizes 32/33/27/24/31/27; pH 0.033
+  NX_CHHB K=2: sizes 20/16; SOC 0.052; Clay 0.174; pH 0.092
+  NX_CHHB K=3: sizes 12/12/12; SOC 0.183; Clay 0.143; pH 0.383
+  NX_CHHB K=4: sizes 6/12/12/6; SOC 0.184; Clay 0.198; pH 0.391
+  NX_CHHB K=6: sizes 6/6/6/6/6/6; SOC 0.382; Clay 0.314; pH 0.612
+  NX_CHZO K=2: sizes 30/30; SOC 0.005; Clay 0.002; pH 0.019
+  NX_CHZO K=3: sizes 18/22/20; SOC 0.016; Clay 0.173; pH 0.034
+  NX_CHZO K=4: sizes 18/16/12/14; SOC 0.092; Clay 0.048; pH 0.055
+  NX_CHZO K=6: sizes 12/12/8/12/8/8; SOC 0.263; Clay 0.239; pH 0.099
+  DR_AUZ K=2: sizes 92/25; SOC 0.085; Clay 0.000; pH 0.151
+  DR_AUZ K=3: sizes 39/25/53; SOC 0.086; Clay 0.017; pH 0.192
+  DR_AUZ K=4: sizes 25/36/12/44; SOC 0.089; Clay 0.088; pH 0.296
+  DR_AUZ K=6: sizes 24/23/33/1/10/26; SOC 0.103; Clay 0.147; pH 0.289; zone(s) [3] never evaluated
+  DR_EPO K=2: sizes 52/45; Clay 0.142; pH 0.003
+  DR_EPO K=3: sizes 24/45/28; Clay 0.225; pH 0.095
+  DR_EPO K=4: sizes 21/31/24/21; Clay 0.191; pH 0.056
+  DR_EPO K=6: sizes 12/25/18/12/15/15; Clay 0.310; pH 0.147
+  DR_PLO K=2: sizes 57/19; SOC 0.016; Clay 0.041
+  DR_PLO K=3: sizes 34/19/23; SOC 0.086; Clay 0.121
+  DR_PLO K=4: sizes 35/19/19/3; SOC 0.088; Clay 0.105
+  DR_PLO K=6: sizes 3/7/18/17/19/12; SOC 0.163; Clay 0.110
+  DR_CRO K=2: sizes 39/34; SOC 0.005; Clay 0.201; pH 0.212
+  DR_CRO K=3: sizes 18/31/24; SOC 0.073; Clay 0.242; pH 0.198
+  DR_CRO K=4: sizes 14/30/8/21; SOC 0.020; Clay 0.351; pH 0.254
+  DR_CRO K=6: sizes 14/19/8/13/17/2; SOC 0.069; Clay 0.407; pH 0.284; zone(s) [5] never evaluated
+  DR_F013 K=2: sizes 108/72; Clay 0.008
+  DR_F013 K=3: sizes 44/86/50; Clay 0.042
+  DR_F013 K=4: sizes 48/45/48/39; Clay 0.082
+  DR_F013 K=6: sizes 21/43/24/21/48/23; Clay 0.148
+  DR_F033 K=2: sizes 63/49; Clay 0.169
+  DR_F033 K=3: sizes 39/43/30; Clay 0.339
+  DR_F033 K=4: sizes 28/25/27/32; Clay 0.303
+  DR_F033 K=6: sizes 13/24/18/16/18/23; Clay 0.665
+  DR_F111 K=2: sizes 48/65; Clay 0.027
+  DR_F111 K=3: sizes 33/39/41; Clay 0.054
+  DR_F111 K=4: sizes 24/28/37/24; Clay 0.039
+  DR_F111 K=6: sizes 15/23/15/28/14/18; Clay 0.131
+  DR_WAL K=2: sizes 54/74; Clay 0.088
+  DR_WAL K=3: sizes 44/40/44; Clay 0.104
+  DR_WAL K=4: sizes 32/33/36/27; Clay 0.137
+  DR_WAL K=6: sizes 19/22/26/23/17/21; Clay 0.136
+  DR_HEN K=2: sizes 58/57; SOC 0.026; pH 0.039
+  DR_HEN K=3: sizes 32/32/51; SOC 0.131; pH 0.036
+  DR_HEN K=4: sizes 28/29/30/28; SOC 0.168; pH 0.212
+  DR_HEN K=6: sizes 17/24/20/21/15/18; SOC 0.176; pH 0.195
+  DR_NWY K=2: sizes 51/48; SOC 0.015; pH 0.071
+  DR_NWY K=3: sizes 31/42/26; SOC 0.024; pH 0.108
+  DR_NWY K=4: sizes 26/25/24/24; SOC 0.029; pH 0.146
+  DR_NWY K=6: sizes 14/16/16/14/20/19; SOC 0.104; pH 0.138
+  DR_CAR K=2: sizes 24/20; Clay 0.161; pH 0.019
+  DR_CAR K=3: sizes 16/15/13; Clay 0.117; pH 0.079
+  DR_CAR K=4: sizes 12/12/11/9; Clay 0.238; pH 0.038
+  DR_CAR K=6: sizes 6/8/7/9/5/9; Clay 0.297; pH 0.070
+
+K=2: 43 fields; smallest zone median 39 locations (range 11-337); fields with a zone never evaluated 0; share of a property's variance between zones, median over 80 field-property pairs 0.035
+K=3: 43 fields; smallest zone median 25 locations (range 10-255); fields with a zone never evaluated 0; share of a property's variance between zones, median over 80 field-property pairs 0.114
+K=4: 43 fields; smallest zone median 19 locations (range 3-141); fields with a zone never evaluated 0; share of a property's variance between zones, median over 80 field-property pairs 0.142
+K=6: 43 fields; smallest zone median 12 locations (range 1-94); fields with a zone never evaluated 2; share of a property's variance between zones, median over 80 field-property pairs 0.250
+
+=== E24: two, three and six zones per field on the 43 fields (docs/exploratory/plan_E24.md; exploratory) ===
+80 % intervals with each method's study factor (TabPFN-GP 1.15, Shared-error-only 1.15, TabPFN 2.40, TabPFN-KpR 4.20, Block RK 1.55, WH 1.60, Sample mean 1.05); [95 % interval over fields] (fields); K = 4: the study's stored rows, on the same splits; changes are paired by field
+fields: 43; rows files: 282
+
+-- check 4: the field rows and the K = 4 zone rows of every method, computed in the same pass, against the stored ones --
+  field rows: 71120 of 71120 matched (71120 new); largest relative difference in M or V 0.00e+00 -> passed
+  K = 4 zone rows: 270444 of 270444 matched (270444 new); largest relative difference in M or V 0.00e+00 -> passed
+
+-- check 3: the sample mean's coverage of zone means (theory: near 0.80 under simple random sampling, whatever the number of zones) --
+  K=2: 0.804 [0.790, 0.815] (43 fields; 19482 zone means)
+  K=3: 0.806 [0.797, 0.814] (43 fields; 27256 zone means)
+  K=4: 0.810 [0.801, 0.819] (43 fields; 33037 zone means)
+  K=6: 0.812 [0.805, 0.818] (43 fields; 40641 zone means)
+check 3 passed; check 4 passed
+
+-- check 2, pooled: zone means where TabPFN-GP is scored --
+  K=2: 19950 zone means; by n: 5: 2870, 10: 3200, 15: 3200, 20: 3200, 30: 2835, 50: 2513, 75: 1280, 100: 852
+        revealed samples in the zone: none 0.007, one or two 0.080, three or more 0.913; unrevealed locations in the zone: 3 to 9 0.079, 10 to 29 0.381, 30 to 99 0.412, 100 or more 0.128; median 32
+  K=3: 29704 zone means; by n: 5: 4305, 10: 4800, 15: 4800, 20: 4788, 30: 4189, 50: 3672, 75: 1891, 100: 1259
+        revealed samples in the zone: none 0.023, one or two 0.158, three or more 0.819; unrevealed locations in the zone: 3 to 9 0.168, 10 to 29 0.522, 30 to 99 0.280, 100 or more 0.030; median 21
+  K=4: 38880 zone means; by n: 5: 5734, 10: 6380, 15: 6361, 20: 6264, 30: 5440, 50: 4650, 75: 2448, 100: 1603
+        revealed samples in the zone: none 0.049, one or two 0.227, three or more 0.724; unrevealed locations in the zone: 3 to 9 0.263, 10 to 29 0.507, 30 to 99 0.214, 100 or more 0.016; median 16
+  K=6: 55572 zone means; by n: 5: 8468, 10: 9369, 15: 9208, 20: 8818, 30: 7704, 50: 6497, 75: 3328, 100: 2180
+        revealed samples in the zone: none 0.101, one or two 0.327, three or more 0.571; unrevealed locations in the zone: 3 to 9 0.398, 10 to 29 0.438, 30 to 99 0.150, 100 or more 0.014; median 11
+  failed zone predictions: K=2: TabPFN-GP 0/20280, Shared-error-only 0/20280, TabPFN 0/20280, TabPFN-KpR 330/20280, Block RK 0/20280, WH 0/20280, Sample mean 34/19516; K=3: TabPFN-GP 0/30199, Shared-error-only 0/30199, TabPFN 0/30199, TabPFN-KpR 495/30199, Block RK 0/30199, WH 0/30199, Sample mean 109/27365; K=6: TabPFN-GP 0/56557, Shared-error-only 0/56557, TabPFN 0/56557, TabPFN-KpR 985/56557, Block RK 0/56557, WH 0/56557, Sample mean 367/41008
+
+-- coverage of zone means by number of zones: coverage | K = 4 | change from K = 4; reading (band [0.75, 0.85]) --
+  TabPFN-GP
+    K=4: 0.794 [0.784, 0.804] (43; 38880 means) -> keeps its coverage
+    K=2: 0.805 [0.795, 0.815] (43; 19950 means) | 0.794 | +0.011 [+0.001, +0.022] -> keeps its coverage
+    K=3: 0.796 [0.787, 0.804] (43; 29704 means) | 0.794 | +0.002 [-0.007, +0.011] -> keeps its coverage
+    K=6: 0.788 [0.775, 0.801] (43; 55572 means) | 0.794 | -0.006 [-0.016, +0.004] -> keeps its coverage
+  Shared-error-only
+    K=4: 0.749 [0.735, 0.763] (43; 39538 means) -> given as it is
+    K=2: 0.783 [0.771, 0.795] (43; 20280 means) | 0.749 | +0.034 [+0.022, +0.049] -> keeps its coverage
+    K=3: 0.759 [0.748, 0.771] (43; 30199 means) | 0.749 | +0.011 [-0.001, +0.023] -> keeps its coverage
+    K=6: 0.729 [0.708, 0.749] (43; 56557 means) | 0.749 | -0.019 [-0.035, -0.006] -> too few
+  TabPFN
+    K=4: 0.829 [0.802, 0.853] (43; 38880 means) -> keeps its coverage
+    K=2: 0.794 [0.768, 0.818] (43; 19950 means) | 0.829 | -0.035 [-0.045, -0.024] -> keeps its coverage
+    K=3: 0.815 [0.789, 0.838] (43; 29704 means) | 0.829 | -0.014 [-0.023, -0.005] -> keeps its coverage
+    K=6: 0.840 [0.809, 0.867] (43; 55572 means) | 0.829 | +0.011 [+0.000, +0.021] -> keeps its coverage
+  TabPFN-KpR
+    K=4: 0.758 [0.738, 0.776] (43; 38880 means) -> keeps its coverage
+    K=2: 0.747 [0.729, 0.764] (43; 19950 means) | 0.758 | -0.010 [-0.020, -0.000] -> given as it is
+    K=3: 0.753 [0.733, 0.771] (43; 29704 means) | 0.758 | -0.005 [-0.011, +0.002] -> keeps its coverage
+    K=6: 0.761 [0.740, 0.780] (43; 55572 means) | 0.758 | +0.003 [-0.004, +0.010] -> keeps its coverage
+  Block RK
+    K=4: 0.814 [0.798, 0.828] (43; 38880 means) -> keeps its coverage
+    K=2: 0.796 [0.780, 0.812] (43; 19950 means) | 0.814 | -0.018 [-0.025, -0.009] -> keeps its coverage
+    K=3: 0.808 [0.792, 0.822] (43; 29704 means) | 0.814 | -0.006 [-0.012, +0.001] -> keeps its coverage
+    K=6: 0.819 [0.803, 0.833] (43; 55572 means) | 0.814 | +0.005 [-0.004, +0.013] -> keeps its coverage
+  WH
+    K=4: 0.826 [0.811, 0.843] (43; 38880 means) -> keeps its coverage
+    K=2: 0.797 [0.780, 0.814] (43; 19950 means) | 0.826 | -0.030 [-0.041, -0.017] -> keeps its coverage
+    K=3: 0.814 [0.799, 0.830] (43; 29704 means) | 0.826 | -0.012 [-0.021, -0.003] -> keeps its coverage
+    K=6: 0.832 [0.815, 0.850] (43; 55572 means) | 0.826 | +0.006 [-0.007, +0.017] -> keeps its coverage
+  Sample mean
+    K=4: 0.810 [0.801, 0.819] (43; 33037 means) -> keeps its coverage
+    K=2: 0.804 [0.790, 0.815] (43; 19482 means) | 0.810 | -0.007 [-0.014, +0.001] -> keeps its coverage
+    K=3: 0.806 [0.797, 0.814] (43; 27256 means) | 0.810 | -0.004 [-0.009, +0.000] -> keeps its coverage
+    K=6: 0.812 [0.805, 0.818] (43; 40641 means) | 0.810 | +0.001 [-0.005, +0.008] -> keeps its coverage
+
+-- by the zone's number of revealed samples --
+  zones with none revealed samples
+    TabPFN-GP          K=2 0.701 [0.586, 0.829] (137); K=3 0.726 [0.684, 0.769] (690); K=4 0.756 [0.722, 0.788] (1912); K=6 0.754 [0.731, 0.778] (5630)
+    Shared-error-only  K=2 0.669 [0.547, 0.812] (163); K=3 0.649 [0.603, 0.694] (755); K=4 0.683 [0.644, 0.720] (2052); K=6 0.674 [0.646, 0.701] (5965)
+    TabPFN             K=2 0.577 [0.451, 0.702] (137); K=3 0.546 [0.499, 0.596] (690); K=4 0.671 [0.609, 0.727] (1912); K=6 0.711 [0.663, 0.753] (5630)
+    TabPFN-KpR         K=2 0.365 [0.261, 0.484] (137); K=3 0.323 [0.279, 0.371] (690); K=4 0.441 [0.382, 0.499] (1912); K=6 0.480 [0.438, 0.524] (5630)
+    Block RK           K=2 0.533 [0.378, 0.699] (137); K=3 0.545 [0.499, 0.593] (690); K=4 0.627 [0.579, 0.671] (1912); K=6 0.652 [0.615, 0.687] (5630)
+    WH                 K=2 0.577 [0.434, 0.719] (137); K=3 0.555 [0.506, 0.604] (690); K=4 0.672 [0.622, 0.719] (1912); K=6 0.696 [0.658, 0.734] (5630)
+  zones with one or two revealed samples
+    TabPFN-GP          K=2 0.794 [0.759, 0.825] (1600); K=3 0.784 [0.766, 0.801] (4679); K=4 0.779 [0.762, 0.796] (8825); K=6 0.783 [0.768, 0.798] (18198)
+    Shared-error-only  K=2 0.758 [0.717, 0.795] (1739); K=3 0.748 [0.730, 0.764] (5016); K=4 0.734 [0.713, 0.754] (9290); K=6 0.726 [0.705, 0.745] (18828)
+    TabPFN             K=2 0.590 [0.540, 0.639] (1600); K=3 0.675 [0.637, 0.708] (4679); K=4 0.728 [0.692, 0.761] (8825); K=6 0.795 [0.755, 0.829] (18198)
+    TabPFN-KpR         K=2 0.374 [0.333, 0.418] (1600); K=3 0.438 [0.405, 0.474] (4679); K=4 0.520 [0.487, 0.555] (8825); K=6 0.619 [0.591, 0.647] (18198)
+    Block RK           K=2 0.578 [0.535, 0.620] (1600); K=3 0.653 [0.629, 0.676] (4679); K=4 0.697 [0.670, 0.722] (8825); K=6 0.762 [0.739, 0.783] (18198)
+    WH                 K=2 0.591 [0.554, 0.630] (1600); K=3 0.674 [0.648, 0.702] (4679); K=4 0.723 [0.698, 0.748] (8825); K=6 0.780 [0.758, 0.801] (18198)
+    Sample mean        K=2 0.791 [0.755, 0.821] (1108); K=3 0.808 [0.789, 0.827] (2844); K=4 0.800 [0.783, 0.817] (4869); K=6 0.814 [0.800, 0.828] (8937)
+  zones with three or more revealed samples
+    TabPFN-GP          K=2 0.807 [0.797, 0.816] (18213); K=3 0.800 [0.790, 0.810] (24335); K=4 0.801 [0.790, 0.812] (28143); K=6 0.797 [0.782, 0.811] (31744)
+    Shared-error-only  K=2 0.786 [0.775, 0.797] (18378); K=3 0.765 [0.751, 0.779] (24428); K=4 0.758 [0.742, 0.774] (28196); K=6 0.742 [0.715, 0.764] (31764)
+    TabPFN             K=2 0.814 [0.787, 0.838] (18213); K=3 0.849 [0.822, 0.873] (24335); K=4 0.871 [0.843, 0.896] (28143); K=6 0.889 [0.858, 0.917] (31744)
+    TabPFN-KpR         K=2 0.783 [0.764, 0.800] (18213); K=3 0.826 [0.806, 0.843] (24335); K=4 0.854 [0.835, 0.870] (28143); K=6 0.893 [0.876, 0.907] (31744)
+    Block RK           K=2 0.817 [0.802, 0.833] (18213); K=3 0.845 [0.829, 0.860] (24335); K=4 0.863 [0.847, 0.877] (28143); K=6 0.881 [0.866, 0.894] (31744)
+    WH                 K=2 0.816 [0.800, 0.834] (18213); K=3 0.848 [0.834, 0.864] (24335); K=4 0.869 [0.856, 0.884] (28143); K=6 0.887 [0.870, 0.903] (31744)
+    Sample mean        K=2 0.805 [0.792, 0.815] (18374); K=3 0.806 [0.798, 0.813] (24412); K=4 0.812 [0.804, 0.820] (28168); K=6 0.811 [0.804, 0.817] (31704)
+
+-- by the zone's number of unrevealed locations --
+  zones of 3 to 9 unrevealed locations
+    TabPFN-GP          K=2 0.831 [0.801, 0.861] (31 fields); K=3 0.811 [0.794, 0.833] (34 fields); K=4 0.820 [0.798, 0.839] (35 fields); K=6 0.810 [0.797, 0.824] (36 fields)
+    Shared-error-only  K=2 0.816 [0.786, 0.845] (31 fields); K=3 0.788 [0.768, 0.810] (34 fields); K=4 0.792 [0.767, 0.813] (35 fields); K=6 0.772 [0.757, 0.787] (36 fields)
+    TabPFN             K=2 0.963 [0.940, 0.983] (31 fields); K=3 0.945 [0.926, 0.967] (34 fields); K=4 0.938 [0.917, 0.958] (35 fields); K=6 0.931 [0.920, 0.943] (36 fields)
+    TabPFN-KpR         K=2 0.918 [0.861, 0.973] (31 fields); K=3 0.866 [0.802, 0.931] (34 fields); K=4 0.832 [0.771, 0.895] (35 fields); K=6 0.819 [0.765, 0.870] (36 fields)
+    Block RK           K=2 0.934 [0.900, 0.962] (31 fields); K=3 0.911 [0.889, 0.940] (34 fields); K=4 0.892 [0.865, 0.919] (35 fields); K=6 0.881 [0.864, 0.900] (36 fields)
+    WH                 K=2 0.911 [0.869, 0.949] (31 fields); K=3 0.881 [0.856, 0.914] (34 fields); K=4 0.879 [0.854, 0.906] (35 fields); K=6 0.872 [0.852, 0.895] (36 fields)
+    Sample mean        K=2 0.822 [0.798, 0.849] (31 fields); K=3 0.814 [0.801, 0.829] (34 fields); K=4 0.827 [0.818, 0.838] (35 fields); K=6 0.815 [0.807, 0.824] (36 fields)
+  zones of 10 to 29 unrevealed locations
+    TabPFN-GP          K=2 0.805 [0.787, 0.822] (35 fields); K=3 0.796 [0.784, 0.808] (36 fields); K=4 0.791 [0.778, 0.804] (39 fields); K=6 0.785 [0.772, 0.798] (34 fields)
+    Shared-error-only  K=2 0.781 [0.757, 0.803] (35 fields); K=3 0.759 [0.745, 0.774] (36 fields); K=4 0.744 [0.728, 0.761] (39 fields); K=6 0.724 [0.708, 0.741] (34 fields)
+    TabPFN             K=2 0.872 [0.847, 0.898] (35 fields); K=3 0.841 [0.826, 0.857] (36 fields); K=4 0.832 [0.817, 0.847] (39 fields); K=6 0.830 [0.816, 0.844] (34 fields)
+    TabPFN-KpR         K=2 0.784 [0.726, 0.842] (35 fields); K=3 0.738 [0.705, 0.768] (36 fields); K=4 0.733 [0.705, 0.760] (39 fields); K=6 0.733 [0.705, 0.767] (34 fields)
+    Block RK           K=2 0.835 [0.810, 0.860] (35 fields); K=3 0.804 [0.788, 0.822] (36 fields); K=4 0.795 [0.777, 0.811] (39 fields); K=6 0.793 [0.775, 0.813] (34 fields)
+    WH                 K=2 0.819 [0.790, 0.851] (35 fields); K=3 0.802 [0.779, 0.828] (36 fields); K=4 0.806 [0.781, 0.831] (39 fields); K=6 0.819 [0.794, 0.843] (34 fields)
+    Sample mean        K=2 0.809 [0.797, 0.822] (35 fields); K=3 0.804 [0.797, 0.812] (36 fields); K=4 0.806 [0.796, 0.815] (36 fields); K=6 0.804 [0.794, 0.813] (32 fields)
+  zones of 30 to 99 unrevealed locations
+    TabPFN-GP          K=2 0.804 [0.789, 0.818] (33 fields); K=3 0.791 [0.773, 0.813] (27 fields); K=4 0.775 [0.753, 0.803] (19 fields); K=6 0.747 [0.714, 0.789] (10 fields)
+    Shared-error-only  K=2 0.784 [0.767, 0.800] (33 fields); K=3 0.747 [0.724, 0.776] (27 fields); K=4 0.712 [0.681, 0.754] (19 fields); K=6 0.646 [0.605, 0.701] (10 fields)
+    TabPFN             K=2 0.755 [0.736, 0.776] (33 fields); K=3 0.724 [0.700, 0.749] (27 fields); K=4 0.715 [0.685, 0.755] (19 fields); K=6 0.664 [0.629, 0.716] (10 fields)
+    TabPFN-KpR         K=2 0.708 [0.668, 0.756] (33 fields); K=3 0.732 [0.695, 0.757] (27 fields); K=4 0.737 [0.700, 0.762] (19 fields); K=6 0.705 [0.671, 0.734] (10 fields)
+    Block RK           K=2 0.760 [0.733, 0.790] (33 fields); K=3 0.776 [0.740, 0.801] (27 fields); K=4 0.781 [0.734, 0.815] (19 fields); K=6 0.750 [0.715, 0.774] (10 fields)
+    WH                 K=2 0.769 [0.735, 0.806] (33 fields); K=3 0.802 [0.774, 0.828] (27 fields); K=4 0.810 [0.782, 0.842] (19 fields); K=6 0.767 [0.732, 0.820] (10 fields)
+    Sample mean        K=2 0.803 [0.789, 0.816] (31 fields); K=3 0.808 [0.788, 0.823] (25 fields); K=4 0.801 [0.768, 0.827] (16 fields); K=6 0.823 [0.806, 0.838] (10 fields)
+  zones of 100 or more unrevealed locations
+    TabPFN-GP          K=2 0.792 [0.773, 0.821] (8 fields); K=3 0.742 [0.711, 0.831] (4 fields); K=4 0.715 [0.715, 0.715] (1 fields); K=6 0.703 [0.703, 0.703] (1 fields)
+    Shared-error-only  K=2 0.764 [0.743, 0.797] (8 fields); K=3 0.712 [0.687, 0.794] (4 fields); K=4 0.673 [0.673, 0.673] (1 fields); K=6 0.594 [0.594, 0.594] (1 fields)
+    TabPFN             K=2 0.583 [0.534, 0.625] (8 fields); K=3 0.485 [0.433, 0.559] (4 fields); K=4 0.479 [0.479, 0.479] (1 fields); K=6 0.472 [0.472, 0.472] (1 fields)
+    TabPFN-KpR         K=2 0.660 [0.620, 0.695] (8 fields); K=3 0.587 [0.565, 0.627] (4 fields); K=4 0.607 [0.607, 0.607] (1 fields); K=6 0.607 [0.607, 0.607] (1 fields)
+    Block RK           K=2 0.712 [0.643, 0.770] (8 fields); K=3 0.590 [0.544, 0.705] (4 fields); K=4 0.577 [0.577, 0.577] (1 fields); K=6 0.569 [0.569, 0.569] (1 fields)
+    WH                 K=2 0.749 [0.710, 0.801] (8 fields); K=3 0.764 [0.670, 0.819] (4 fields); K=4 0.832 [0.832, 0.832] (1 fields); K=6 0.841 [0.841, 0.841] (1 fields)
+    Sample mean        K=2 0.781 [0.709, 0.830] (8 fields); K=3 0.774 [0.672, 0.832] (4 fields); K=4 0.785 [0.785, 0.785] (1 fields); K=6 0.805 [0.805, 0.805] (1 fields)
+
+-- by sample size --
+  TabPFN-GP
+    K=2: 5: 0.801; 10: 0.801; 15: 0.803; 20: 0.810; 30: 0.810; 50: 0.803; 75: 0.795; 100: 0.824
+    K=3: 5: 0.791; 10: 0.788; 15: 0.786; 20: 0.802; 30: 0.798; 50: 0.807; 75: 0.793; 100: 0.817
+    K=4: 5: 0.792; 10: 0.786; 15: 0.787; 20: 0.794; 30: 0.794; 50: 0.811; 75: 0.796; 100: 0.802
+    K=6: 5: 0.793; 10: 0.779; 15: 0.779; 20: 0.787; 30: 0.787; 50: 0.811; 75: 0.788; 100: 0.791
+  Shared-error-only
+    K=2: 5: 0.791; 10: 0.774; 15: 0.782; 20: 0.787; 30: 0.782; 50: 0.784; 75: 0.769; 100: 0.796
+    K=3: 5: 0.775; 10: 0.747; 15: 0.752; 20: 0.763; 30: 0.751; 50: 0.772; 75: 0.756; 100: 0.757
+    K=4: 5: 0.765; 10: 0.738; 15: 0.744; 20: 0.747; 30: 0.736; 50: 0.762; 75: 0.754; 100: 0.748
+    K=6: 5: 0.751; 10: 0.720; 15: 0.719; 20: 0.726; 30: 0.718; 50: 0.748; 75: 0.727; 100: 0.719
+  TabPFN
+    K=2: 5: 0.581; 10: 0.708; 15: 0.784; 20: 0.828; 30: 0.868; 50: 0.922; 75: 0.930; 100: 0.924
+    K=3: 5: 0.633; 10: 0.742; 15: 0.804; 20: 0.851; 30: 0.877; 50: 0.922; 75: 0.925; 100: 0.931
+    K=4: 5: 0.669; 10: 0.769; 15: 0.826; 20: 0.857; 30: 0.881; 50: 0.926; 75: 0.927; 100: 0.931
+    K=6: 5: 0.709; 10: 0.798; 15: 0.838; 20: 0.865; 30: 0.886; 50: 0.926; 75: 0.914; 100: 0.912
+  TabPFN-KpR
+    K=2: 5: 0.352; 10: 0.449; 15: 0.795; 20: 0.879; 30: 0.927; 50: 0.959; 75: 0.961; 100: 0.986
+    K=3: 5: 0.372; 10: 0.459; 15: 0.804; 20: 0.883; 30: 0.932; 50: 0.959; 75: 0.960; 100: 0.983
+    K=4: 5: 0.400; 10: 0.470; 15: 0.811; 20: 0.888; 30: 0.933; 50: 0.958; 75: 0.961; 100: 0.980
+    K=6: 5: 0.425; 10: 0.487; 15: 0.823; 20: 0.892; 30: 0.932; 50: 0.954; 75: 0.959; 100: 0.978
+  Block RK
+    K=2: 5: 0.567; 10: 0.720; 15: 0.796; 20: 0.840; 30: 0.869; 50: 0.915; 75: 0.914; 100: 0.923
+    K=3: 5: 0.599; 10: 0.741; 15: 0.800; 20: 0.851; 30: 0.875; 50: 0.919; 75: 0.917; 100: 0.935
+    K=4: 5: 0.615; 10: 0.747; 15: 0.816; 20: 0.856; 30: 0.876; 50: 0.923; 75: 0.922; 100: 0.928
+    K=6: 5: 0.640; 10: 0.763; 15: 0.820; 20: 0.854; 30: 0.880; 50: 0.923; 75: 0.915; 100: 0.927
+  WH
+    K=2: 5: 0.585; 10: 0.708; 15: 0.778; 20: 0.833; 30: 0.873; 50: 0.917; 75: 0.946; 100: 0.939
+    K=3: 5: 0.634; 10: 0.740; 15: 0.805; 20: 0.846; 30: 0.872; 50: 0.918; 75: 0.934; 100: 0.952
+    K=4: 5: 0.659; 10: 0.766; 15: 0.821; 20: 0.858; 30: 0.876; 50: 0.921; 75: 0.938; 100: 0.951
+    K=6: 5: 0.691; 10: 0.785; 15: 0.825; 20: 0.860; 30: 0.879; 50: 0.919; 75: 0.925; 100: 0.937
+  Sample mean
+    K=2: 5: 0.800; 10: 0.794; 15: 0.795; 20: 0.799; 30: 0.808; 50: 0.813; 75: 0.829; 100: 0.826
+    K=3: 5: 0.811; 10: 0.792; 15: 0.798; 20: 0.809; 30: 0.805; 50: 0.814; 75: 0.820; 100: 0.829
+    K=4: 5: 0.804; 10: 0.797; 15: 0.801; 20: 0.812; 30: 0.813; 50: 0.820; 75: 0.824; 100: 0.829
+    K=6: 5: 0.817; 10: 0.805; 15: 0.798; 20: 0.810; 30: 0.808; 50: 0.823; 75: 0.826; 100: 0.823
+
+-- by group of fields: TabPFN-GP and the sample mean --
+  Uniformity trials (2 fields) TabPFN-GP    K=2 0.789 [0.766, 0.825]; K=3 0.777 [0.759, 0.802]; K=4 0.751 [0.716, 0.774]; K=6 0.716 [0.701, 0.739]
+  Uniformity trials (2 fields) Sample mean  K=2 0.831 [0.817, 0.841]; K=3 0.836 [0.826, 0.842]; K=4 0.840 [0.827, 0.849]; K=6 0.835 [0.831, 0.838]
+  SensRes (11 fields) TabPFN-GP    K=2 0.800 [0.782, 0.818]; K=3 0.791 [0.782, 0.800]; K=4 0.793 [0.776, 0.809]; K=6 0.790 [0.777, 0.803]
+  SensRes (11 fields) Sample mean  K=2 0.785 [0.750, 0.808]; K=3 0.793 [0.772, 0.807]; K=4 0.803 [0.782, 0.821]; K=6 0.807 [0.797, 0.816]
+  Midwest (8 fields) TabPFN-GP    K=2 0.808 [0.793, 0.828]; K=3 0.801 [0.780, 0.821]; K=4 0.800 [0.786, 0.816]; K=6 0.798 [0.782, 0.815]
+  Midwest (8 fields) Sample mean  K=2 0.814 [0.804, 0.822]; K=3 0.810 [0.799, 0.822]; K=4 0.810 [0.799, 0.823]; K=6 0.823 [0.816, 0.832]
+  New fields (11 fields) TabPFN-GP    K=2 0.819 [0.800, 0.837]; K=3 0.799 [0.775, 0.824]; K=4 0.798 [0.775, 0.819]; K=6 0.795 [0.765, 0.823]
+  New fields (11 fields) Sample mean  K=2 0.813 [0.795, 0.825]; K=3 0.810 [0.799, 0.822]; K=4 0.814 [0.800, 0.827]; K=6 0.809 [0.801, 0.818]
+  Further fields (11 fields) TabPFN-GP    K=2 0.802 [0.782, 0.821]; K=3 0.802 [0.783, 0.818]; K=4 0.802 [0.786, 0.819]; K=6 0.799 [0.780, 0.816]
+  Further fields (11 fields) Sample mean  K=2 0.807 [0.792, 0.821]; K=3 0.809 [0.798, 0.819]; K=4 0.808 [0.796, 0.818]; K=6 0.806 [0.789, 0.819]
+
+-- rise in coverage D of zone means (n >= 30 minus n <= 10): D [90 %] [95 %] (fields) --
+  TabPFN-GP          K=2 +0.005 [-0.011, +0.022] [-0.015, +0.026] (40); K=3 +0.011 [-0.005, +0.027] [-0.008, +0.030] (40); K=4 +0.011 [-0.002, +0.024] [-0.004, +0.027] (40); K=6 +0.008 [-0.006, +0.023] [-0.009, +0.026] (40)
+  Shared-error-only  K=2 -0.000 [-0.019, +0.019] [-0.023, +0.022] (40); K=3 -0.002 [-0.022, +0.018] [-0.026, +0.022] (40); K=4 -0.001 [-0.018, +0.016] [-0.022, +0.019] (40); K=6 -0.005 [-0.026, +0.016] [-0.030, +0.020] (40)
+  TabPFN             K=2 +0.273 [+0.252, +0.296] [+0.247, +0.301] (40); K=3 +0.231 [+0.211, +0.251] [+0.207, +0.255] (40); K=4 +0.204 [+0.185, +0.224] [+0.182, +0.228] (40); K=6 +0.166 [+0.149, +0.186] [+0.145, +0.190] (40)
+  TabPFN-KpR         K=2 +0.550 [+0.517, +0.582] [+0.510, +0.587] (40); K=3 +0.534 [+0.501, +0.566] [+0.495, +0.571] (40); K=4 +0.516 [+0.483, +0.547] [+0.477, +0.552] (40); K=6 +0.492 [+0.458, +0.524] [+0.451, +0.529] (40)
+  Block RK           K=2 +0.259 [+0.241, +0.278] [+0.238, +0.282] (40); K=3 +0.237 [+0.222, +0.252] [+0.219, +0.255] (40); K=4 +0.229 [+0.214, +0.245] [+0.211, +0.248] (40); K=6 +0.208 [+0.193, +0.225] [+0.190, +0.228] (40)
+  WH                 K=2 +0.259 [+0.242, +0.277] [+0.239, +0.281] (40); K=3 +0.217 [+0.202, +0.232] [+0.200, +0.236] (40); K=4 +0.196 [+0.182, +0.211] [+0.180, +0.214] (40); K=6 +0.167 [+0.152, +0.182] [+0.149, +0.185] (40)
+  Sample mean        K=2 +0.021 [+0.008, +0.034] [+0.005, +0.036] (40); K=3 +0.017 [+0.004, +0.029] [+0.002, +0.031] (40); K=4 +0.022 [+0.012, +0.033] [+0.010, +0.035] (40); K=6 +0.009 [-0.002, +0.020] [-0.004, +0.021] (40)
+
+-- TabPFN-GP minus the shared-error-only model, zone-mean coverage on the zone means scored by both (as in test 4b) --
+  K=2: +0.023 [+0.018, +0.027] (43 fields; 20280 zone means)
+  K=3: +0.037 [+0.032, +0.043] (43 fields; 30199 zone means)
+  K=4: +0.046 [+0.039, +0.053] (43 fields; 39538 zone means)
+  K=6: +0.060 [+0.051, +0.070] (43 fields; 56557 zone means)
+
+-- CRPS and interval-width ratio TabPFN-GP / method for zone means --
+  crps  TabPFN-GP / Shared-error-only  K=2 1.000 [0.997, 1.003], lower on 24 of 43; K=3 0.997 [0.994, 1.001], lower on 25 of 43; K=4 0.998 [0.993, 1.002], lower on 23 of 43; K=6 0.993 [0.987, 0.999], lower on 27 of 43
+  width TabPFN-GP / Shared-error-only  K=2 1.051 [1.046, 1.057], lower on 0 of 43; K=3 1.088 [1.079, 1.096], lower on 0 of 43; K=4 1.111 [1.100, 1.123], lower on 0 of 43; K=6 1.140 [1.125, 1.155], lower on 0 of 43
+  crps  TabPFN-GP / TabPFN             K=2 0.966 [0.958, 0.973], lower on 40 of 43; K=3 0.961 [0.953, 0.969], lower on 40 of 43; K=4 0.955 [0.947, 0.964], lower on 40 of 43; K=6 0.953 [0.946, 0.961], lower on 41 of 43
+  width TabPFN-GP / TabPFN             K=2 1.008 [0.939, 1.093], lower on 28 of 43; K=3 0.922 [0.863, 0.995], lower on 32 of 43; K=4 0.871 [0.816, 0.937], lower on 34 of 43; K=6 0.819 [0.772, 0.877], lower on 36 of 43
+  crps  TabPFN-GP / TabPFN-KpR         K=2 0.794 [0.776, 0.813], lower on 43 of 43; K=3 0.784 [0.766, 0.803], lower on 43 of 43; K=4 0.795 [0.775, 0.814], lower on 43 of 43; K=6 0.795 [0.776, 0.814], lower on 43 of 43
+  width TabPFN-GP / TabPFN-KpR         K=2 0.757 [0.714, 0.809], lower on 39 of 43; K=3 0.696 [0.659, 0.742], lower on 41 of 43; K=4 0.666 [0.632, 0.708], lower on 42 of 43; K=6 0.641 [0.609, 0.680], lower on 42 of 43
+  crps  TabPFN-GP / Block RK           K=2 0.982 [0.973, 0.992], lower on 33 of 43; K=3 0.982 [0.972, 0.993], lower on 29 of 43; K=4 0.980 [0.969, 0.991], lower on 31 of 43; K=6 0.984 [0.973, 0.995], lower on 32 of 43
+  width TabPFN-GP / Block RK           K=2 1.039 [0.988, 1.095], lower on 19 of 43; K=3 0.987 [0.941, 1.039], lower on 23 of 43; K=4 0.955 [0.912, 1.003], lower on 32 of 43; K=6 0.920 [0.881, 0.964], lower on 35 of 43
+  crps  TabPFN-GP / WH                 K=2 0.987 [0.982, 0.992], lower on 35 of 43; K=3 0.984 [0.979, 0.989], lower on 39 of 43; K=4 0.983 [0.978, 0.988], lower on 39 of 43; K=6 0.981 [0.975, 0.987], lower on 39 of 43
+  width TabPFN-GP / WH                 K=2 1.052 [1.020, 1.087], lower on 9 of 43; K=3 0.975 [0.945, 1.007], lower on 28 of 43; K=4 0.932 [0.904, 0.962], lower on 36 of 43; K=6 0.889 [0.862, 0.918], lower on 39 of 43
+  crps  TabPFN-GP / Sample mean        K=2 0.839 [0.809, 0.868], lower on 43 of 43; K=3 0.820 [0.795, 0.844], lower on 42 of 43; K=4 0.797 [0.772, 0.821], lower on 43 of 43; K=6 0.807 [0.786, 0.829], lower on 43 of 43
+  width TabPFN-GP / Sample mean        K=2 0.759 [0.737, 0.781], lower on 43 of 43; K=3 0.678 [0.662, 0.693], lower on 43 of 43; K=4 0.628 [0.613, 0.644], lower on 43 of 43; K=6 0.585 [0.571, 0.599], lower on 43 of 43
+
+-- coverage by field, TabPFN-GP: K=2 | K=3 | K=4 | K=6 --
+  DK_EST   0.857 (384) | 0.817 (564) | 0.836 (730) | 0.824 (1000)
+  DK_FAA   0.750 (548) | 0.793 (818) | 0.810 (1068) | 0.777 (1550)
+  DK_JYN   0.800 (544) | 0.785 (800) | 0.784 (1042) | 0.758 (1470)
+  DK_SIL   0.786 (468) | 0.800 (674) | 0.747 (854) | 0.788 (1190)
+  DK_VIN   0.771 (624) | 0.765 (936) | 0.748 (1248) | 0.784 (1872)
+  DR_AUZ   0.798 (930) | 0.825 (1407) | 0.811 (1836) | 0.829 (2283)
+  DR_CAR   0.840 (382) | 0.834 (566) | 0.854 (738) | 0.869 (962)
+  DR_CRO   0.738 (720) | 0.754 (1077) | 0.763 (1398) | 0.766 (1758)
+  DR_EPO   0.821 (560) | 0.795 (834) | 0.834 (1108) | 0.807 (1608)
+  DR_F013  0.823 (316) | 0.800 (474) | 0.786 (632) | 0.743 (948)
+  DR_F033  0.804 (311) | 0.792 (456) | 0.783 (595) | 0.761 (848)
+  DR_F111  0.792 (303) | 0.798 (450) | 0.808 (584) | 0.767 (844)
+  DR_HEN   0.819 (640) | 0.815 (944) | 0.785 (1248) | 0.800 (1788)
+  DR_NWY   0.778 (540) | 0.774 (808) | 0.782 (1076) | 0.790 (1580)
+  DR_PLO   0.838 (476) | 0.842 (714) | 0.838 (816) | 0.825 (1258)
+  DR_WAL   0.820 (316) | 0.789 (474) | 0.794 (630) | 0.798 (933)
+  NI_BRA   0.765 (468) | 0.778 (702) | 0.782 (912) | 0.777 (1191)
+  NI_MAR   0.840 (468) | 0.816 (696) | 0.829 (906) | 0.806 (1197)
+  NX_CAF   0.780 (314) | 0.809 (471) | 0.788 (628) | 0.790 (942)
+  NX_CHHB  0.802 (480) | 0.748 (714) | 0.765 (888) | 0.769 (1206)
+  NX_CHZO  0.822 (714) | 0.806 (1026) | 0.811 (1299) | 0.777 (1818)
+  NX_CZK   0.779 (480) | 0.779 (720) | 0.796 (960) | 0.787 (1286)
+  NX_CZN   0.867 (480) | 0.864 (720) | 0.839 (928) | 0.858 (1376)
+  NX_CZP   0.836 (476) | 0.835 (714) | 0.827 (952) | 0.850 (1414)
+  NX_CZU   0.827 (480) | 0.785 (712) | 0.757 (936) | 0.803 (1408)
+  NX_IT1   0.821 (195) | 0.805 (277) | 0.813 (347) | 0.803 (446)
+  NX_IT2   0.857 (189) | 0.857 (273) | 0.878 (337) | 0.853 (428)
+  NX_IT3   0.872 (195) | 0.788 (274) | 0.830 (341) | 0.774 (446)
+  NX_ON    0.766 (312) | 0.722 (468) | 0.715 (624) | 0.675 (936)
+  PO_BR    0.797 (231) | 0.832 (333) | 0.825 (434) | 0.820 (566)
+  PO_DG    0.788 (274) | 0.805 (411) | 0.778 (546) | 0.822 (799)
+  PO_MC    0.804 (194) | 0.794 (291) | 0.851 (383) | 0.786 (552)
+  PO_NE    0.811 (318) | 0.818 (477) | 0.807 (636) | 0.768 (952)
+  PO_PT    0.777 (274) | 0.793 (410) | 0.803 (534) | 0.813 (766)
+  PO_RD    0.811 (318) | 0.784 (477) | 0.802 (636) | 0.791 (954)
+  PO_RS    0.864 (316) | 0.840 (474) | 0.794 (632) | 0.825 (948)
+  PO_RT    0.803 (314) | 0.747 (471) | 0.766 (628) | 0.769 (942)
+  SOIL250  0.766 (948) | 0.759 (1422) | 0.774 (1896) | 0.701 (2844)
+  SOJA98   0.825 (624) | 0.802 (936) | 0.716 (1248) | 0.739 (1872)
+  TR_CIH   0.774 (708) | 0.794 (1062) | 0.776 (1413) | 0.803 (2106)
+  TR_KAD   0.831 (708) | 0.805 (1062) | 0.815 (1413) | 0.807 (2112)
+  TR_KAR   0.819 (702) | 0.780 (1053) | 0.824 (1404) | 0.817 (2079)
+  TR_KAT   0.821 (708) | 0.781 (1062) | 0.780 (1416) | 0.757 (2094)
