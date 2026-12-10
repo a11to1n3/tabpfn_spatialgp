@@ -77,6 +77,8 @@ stage_factor_setting() {
   points first points_first "$PY" -m experiments.pipeline.points --set first
   "$PY" -m experiments.pipeline.block_rows rows --set first --shapes "$FS/shapes.json" --out "$FS" > "$LOGS/4_rows_first.log" 2>&1
   "$PY" -m experiments.factor_setting.set_factors calibrate --rows "$FS" --selection "$FS/selection.json" --out "$FS" | tee "$LOGS/4_calibrate.log" | tail -2
+  "$PY" -m experiments.factor_setting.set_factors calibrate --rows "$FS" --selection "$FS/selection.json" --out "$FS" --once \
+    | tee "$LOGS/4_calibrate_once.log" | tail -2
   "$PY" -m experiments.factor_setting.analysis --rows "$FS" --set first --selection "$FS/selection.json" --calibration "$FS/calibration.json" \
     --out "$FS" > "$LOGS/4_dry_run.log" 2>&1
   "$PY" -m experiments.compare factor-setting "$WORK" | tee "$LOGS/4_compare.log"

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tabpfn_spatialgp"
-version = "0.0.1"
+version = "0.0.2"
 description = "TabPFN with a spatial Gaussian process on its cross-fitted errors: field and zone means of soil properties with intervals (Built with TabPFN)"
 readme = "README.md"
 license = {text = "MIT"}

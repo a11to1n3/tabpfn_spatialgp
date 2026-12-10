@@ -12,4 +12,4 @@ from .priors import POINT_PRIORS, BLOCK_PRIOR
 
 __all__ = ["TabPFNSpatialGP", "TabPFNGPRegressor", "TabPFNBars", "GaussianMixture", "ResidualField", "field_extent", "zone_blocks", "block_predictive",
            "as_index_blocks", "POINT_PRIORS", "BLOCK_PRIOR"]
-__version__ = "0.0.1"
+__version__ = "0.0.2"

@@ -97,7 +97,7 @@ order, and a stage that stops resumes when run again:
 | `data` | Builds the development and factor-setting field files | 1 min |
 | `dev` | TabPFN and TabPFN-KpR on the development splits (GPU) | 21 min |
 | `prior` | Derives the GP's prior | 1 min |
-| `factor_setting` | Chooses the comparators' variants and sets every factor, κ included (GPU); checks them against `configs/fixed/` | 2 h 10 min |
+| `factor_setting` | Chooses the comparators' variants and sets every factor, κ included (GPU; κ = 1.15 with each task counted once, `--once`); checks them against `configs/fixed/` | 2 h 10 min |
 | `study` | The study on 43 fields (GPU): downloads, data rules, predictions, report and figure | about 5.5 h |
 | `compare` | Compares the outputs with `expected/` | seconds |
 
@@ -115,8 +115,8 @@ in `experiments/study/fetch.sh` and `experiments/study/sources_further.sha256`.
 
 ## Citation and licence
 
-Please cite the paper, *Estimating field and zone means of soil properties from sparse samples: A case study combining TabPFN and
-Gaussian process regression* ([`CITATION.cff`](CITATION.cff)), TabPFN (Hollmann et al., 2025, *Nature* 637, 319–326) and the data you
+Please cite the paper, *Uncertainty estimation of zone and field soil-property means from sparse samples with TabPFN and Gaussian
+process regression* ([`CITATION.cff`](CITATION.cff)), TabPFN (Hollmann et al., 2025, *Nature* 637, 319–326) and the data you
 use. The code is MIT-licensed; TabPFN and its weights are under TabPFN's own licence.
 
 For questions or problems, please open an issue.

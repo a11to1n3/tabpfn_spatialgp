@@ -18,14 +18,12 @@ def get(what, method, kind, level="", band=""):
 
 
 out = [r"\begin{table}[!htbp]", r"\centering",
-       r"\caption{\textbf{Normal and Student-$t$ intervals of TabPFN-GP} (exploratory). Coverage of central intervals over all sample sizes"
-       r" and, at $95\,\%$, with $n \le 10$ and $n \ge 30$; $D_{95}$: rise in the coverage of $95\,\%$ intervals from $n \le 10$ to"
-       r" $n \ge 30$ [$95\,\%$ bootstrap interval]; CRPS: ratio Student-$t$ / normal. Student-$t$: $n - 1$ degrees of freedom, with the $80\,\%$ interval of the normal shape.}",
-       r"\label{tab:tshape}", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
+       r"\caption{\textbf{Normal and Student-$t$ intervals of TabPFN-GP} (exploratory; \ref{app:results}). Coverage across all $n$ and at $95\,\%$ for $n \le 10$ and $n \ge 30$; $D_{95}$: rise in $95\,\%$ coverage [$95\,\%$ bootstrap interval]; CRPS: Student-$t$ / normal ratio. Student-$t$ uses $n - 1$ degrees of freedom, matching the normal $80\,\%$ interval.}",
+       r"\label{tab:tshape}", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}", r"\renewcommand{\arraystretch}{0.95}",
        r"\begin{tabular}{@{}lrrrrrrrr@{}}", r"\toprule",
        r"& \multicolumn{4}{c}{All $n$} & \multicolumn{2}{c}{$95\,\%$} & & \\",
        r"\cmidrule(lr){2-5} \cmidrule(lr){6-7}",
-       r"& $50\,\%$ & $80\,\%$ & $90\,\%$ & $95\,\%$ & $n \le 10$ & $n \ge 30$ & $D_{95}$ & CRPS \\", r"\midrule"]
+       r"Shape & $50\,\%$ & $80\,\%$ & $90\,\%$ & $95\,\%$ & $n \le 10$ & $n \ge 30$ & $D_{95}$ & CRPS \\", r"\midrule"]
 for kind in ("field", "zone"):
     out.append(r"\multicolumn{9}{@{}l}{\emph{" + kind.capitalize() + r" means}} \\")
     for m in ("TabPFN-GP", "TabPFN-GP, t shape"):

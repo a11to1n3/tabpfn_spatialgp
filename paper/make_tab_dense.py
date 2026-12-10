@@ -44,13 +44,8 @@ def ci(v, signed=False):
 def main():
     level, by_class, dense = parse((HERE / "data" / "dense_report.txt").read_text().splitlines())
     out = [r"\begin{table}[!htbp]", r"\centering",
-           r"\caption{\textbf{Means over fewer and more locations of the same area} (exploratory). (a) Coverage of $80\,\%$ intervals of"
-           r" the mean over $10$ randomly chosen unrevealed locations of an area and over all of them, on the same splits, with each"
-           r" method's factor; difference: all minus $10$, over the areas with more than $10$ unrevealed locations. (b) TabPFN-GP by the number"
-           r" of unrevealed locations $m_B$: difference as in (a); coverage with all locations; share of the variance from the independent part,"
-           r" which averages out over more locations (median); coverage with that part removed, a lower bound for a mean over a dense grid"
-           r" of the same area. Intervals: $95\,\%$ bootstrap intervals over fields; none where all areas are on one field.}",
-           r"\label{tab:dense}", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}", r"\vspace{0.6ex}",
+           r"\caption{\textbf{Means over fewer and more locations} (exploratory; \ref{app:results}). (a) $80\,\%$ coverage for means over $10$ versus all unrevealed locations across all areas with $m_B > 10$ where TabPFN-GP was scored (difference: all minus $10$). (b) TabPFN-GP by $m_B$: coverage difference from (a), all-location coverage, median independent-part variance share \eqref{eq:blockvar} and coverage without it (an observed-support sensitivity check, not a dense-grid bound). Brackets give $95\,\%$ field-bootstrap intervals (omitted for single-field rows).}",
+           r"\label{tab:dense}", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}", r"\renewcommand{\arraystretch}{0.95}", r"\vspace{0.4ex}",
            r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllllll@{}}",
            r"\multicolumn{7}{@{}l}{\textbf{(a) Ten and all locations}} \\", r"\toprule",
            r" & \multicolumn{3}{c}{Field means} & \multicolumn{3}{c}{Zone means} \\",
@@ -62,7 +57,7 @@ def main():
             v = level[(kind, name)]
             cells += [f"${v['c10']:.3f}$", f"${v['call']:.3f}$", ci(v["d"], True)]
         out.append(f"{name} & " + " & ".join(cells) + r" \\")
-    out += [r"\bottomrule", r"\end{tabular*}", "", r"\vspace{1.5ex}",
+    out += [r"\bottomrule", r"\end{tabular*}", "", r"\vspace{1.0ex}",
             r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llllll@{}}",
             r"\multicolumn{6}{@{}l}{\textbf{(b) TabPFN-GP by number of locations}} \\", r"\toprule",
             r"Means, $m_B$ & Fields & Difference & Coverage & \begin{tabular}[b]{@{}l@{}}Independent\\share\end{tabular} & "
@@ -77,7 +72,7 @@ def main():
         dcell = ci(dd[:3], True) if dd else "--"
         if dd and dd[3] != d["fields"]:                          # D is over fewer fields than the coverage (no D where m_B = 10)
             dcell += r"$^{\ast}$"
-            notes.append(rf" $^{{\ast}}$ (in b): difference over the ${dd[3]}$ fields with zones of ${ck}$ to ${d['hi']}$ locations (it is $0$ with $10$).")
+            notes.append(rf" $^{{\ast}}$Difference over the ${dd[3]}$ fields with zones of ${ck}$--${d['hi']}$ locations ($0$ when $m_B = 10$).")
         out.append(f"{kind.capitalize()}, {rng} & ${d['fields']}$ & " + dcell + f" & {ci(d['cov'])} & "
                    f"${d['share']:.3f}$ & {ci(d['vinf'])} \\\\")
     out += [r"\bottomrule", r"\end{tabular*}", r"\end{table}"]

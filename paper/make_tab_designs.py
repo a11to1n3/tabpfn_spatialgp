@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parent
 R = list(csv.DictReader(open(HERE / "data" / "report11.csv")))
 DESIGNS = ["strat", "clust", "tcov", "tsoil"]          # against the study's random samples, n = 10 to 30, 43 fields
 METHODS = ["TabPFN-GP", "Shared-error-only", "TabPFN", "Block RK", "WH", "Sample mean", "Difference estimator", "Stratified estimator"]
-LABEL = {"Shared-error-only": "Shared-error-only model"}
+LABEL = {}
 
 
 def pooled(design, kind, method, col):
@@ -46,13 +46,9 @@ def ratio(r):
 def main():
     cols = ["Random", "Stratified", "Clustered", "Covariate", "Property", "Random", "Grid"]
     out = [r"\begin{table}[!htbp]", r"\centering",
-           r"\caption{\textbf{Other sampling designs} (exploratory). (a, b) Coverage of $80\,\%$ intervals with each method's factor:"
-           r" on the $43$ fields, pooled over $n = 10$, $20$ and $30$, random samples of the study and samples stratified by zone,"
-           r" clustered, or targeted on a covariate or on the property; on the $15$ fields with a recovered lattice, grid samples and random"
-           r" samples of the same size. Bold: within $[0.75, 0.85]$. (c, d) CRPS ratio TabPFN-GP / method on the same samples; below $1$"
-           r" favours TabPFN-GP. Designs and $95\,\%$ intervals: Section~\ref{sec:explore}.}",
-           r"\label{tab:designs}", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}", r"\begin{tabular}{@{}lrrrrrrr@{}}", r"\toprule",
-           r" & \multicolumn{5}{c}{$43$ fields, $n = 10$ to $30$} & \multicolumn{2}{c}{$15$ fields} \\",
+           r"\caption{\textbf{Other sampling designs} (exploratory; Section~\ref{sec:explore}, \ref{app:results}). (a, b) $80\,\%$ coverage with each method's single factor, comparing random samples against stratified, clustered and targeted designs ($43$ fields, $n = 10, 20, 30$) and grid designs ($15$ lattice fields); bold lies within $[0.75, 0.85]$. (c, d) CRPS ratios (TabPFN-GP / method; below $1$ favours TabPFN-GP). Difference estimator uses its within-zone version in (b, d); TabPFN-KpR was not run; --: not applicable or not reported.}",
+           r"\label{tab:designs}", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}", r"\renewcommand{\arraystretch}{0.95}", r"\begin{tabular}{@{}lrrrrrrr@{}}", r"\toprule",
+           r" & \multicolumn{5}{c}{$43$ fields, $n = 10, 20, 30$} & \multicolumn{2}{c}{$15$ fields} \\",
            r"\cmidrule(lr){2-6} \cmidrule(lr){7-8}",
            r" & & & & \multicolumn{2}{c}{Targeted on} & & \\", r"\cmidrule(lr){5-6}",
            "Method & " + " & ".join(cols) + r" \\", r"\midrule"]

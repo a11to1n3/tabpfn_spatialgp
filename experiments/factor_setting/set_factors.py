@@ -4,13 +4,15 @@
       reads DIR/rows_dev_*.csv -> selection.json and a score table
   python -m experiments.factor_setting.set_factors calibrate --rows DIR --selection selection.json --out DIR
       reads DIR/rows_first_*.csv -> calibration.json
+  python -m experiments.factor_setting.set_factors calibrate --rows DIR --selection selection.json --out DIR --once
+      the same rule with each Oxford and Meuse task counted once -> calibration_once.json (J1p must return kappa = 1.15)
 
 Selection: within each comparator, on the blocks where all its variants are scored, each variant's score is its CRPS ratio against TabPFN
 with independent errors (geometric mean over fields, averaged over field and zone means), at factor 1. The lowest score wins; within 0.5 %
 the variant listed first in config.GROUPS (the simplest) wins.
 Calibration: for each selected variant (and the sample mean), the smallest factor on 0.50-5.00 (step 0.05) whose mean of pooled field- and
 zone-mean 80 % coverage on all first-set rows (LimeSoDa and all Oxford/Meuse rows, as stored) reaches 0.80. The same
-rule applied to J1p must return 1.10, which checks the implementation. Most favourable version for the CRPS endpoint: calibrated or
+rule applied to J1p must return 1.10 (1.15 with --once, the study's kappa), which checks the implementation. Most favourable version for the CRPS endpoint: calibrated or
 uncalibrated, whichever has the lower CRPS on the first set's LimeSoDa rows (ratio of the two versions of the same variant).
 """
 import argparse
@@ -65,12 +67,22 @@ def factor_for(r, variant):
     return chosen, cov
 
 
-def calibrate(rows_dir, selection_file, out):
+def once_rows(r):
+    """Each Oxford and Meuse task counted once: drops the OXFNC rows and the Meuse targets other than SOC
+    (as experiments/exploratory/further_models_report.py::once; expected/exploratory/factors_once.json)."""
+    return r[~((r.field == "OXFNC") | ((r.field == "MEUSE") & (r.target != "SOC_target")))].copy()
+
+
+def calibrate(rows_dir, selection_file, out, once=False):
     r = read_rows(rows_dir, "first"); selection = json.loads(Path(selection_file).read_text())
+    if once:
+        r = once_rows(r)
     k_ours, cov_ours = factor_for(r, "J1p")
-    check = {"J1p_factor": k_ours, "J1p_coverage_at_1.05": cov_ours[1.05], "J1p_coverage_at_1.10": cov_ours[1.1]}
+    check = {"J1p_factor": k_ours, "J1p_coverage_at_1.05": cov_ours[1.05], "J1p_coverage_at_1.10": cov_ours[1.1],
+             "J1p_coverage_at_1.15": cov_ours[1.15], "once": once}
     if not SKIP_KAPPA_CHECK:
-        assert abs(k_ours - F.KAPPA_OURS) < 1e-9, f"the rule does not reproduce kappa = 1.10 on the first set: {check}"
+        want = F.KAPPA_ONCE if once else F.KAPPA_OURS
+        assert abs(k_ours - want) < 1e-9, f"the rule does not reproduce kappa = {want:.2f} on the first set: {check}"
     lim = r[r.src == "limesoda"]; result = {"check": check, "comparators": {}}
     for group, v in selection.items():
         f, cov = factor_for(r, v)
@@ -82,18 +94,20 @@ def calibrate(rows_dir, selection_file, out):
         result["comparators"][group] = {"variant": v, "factor": f, "coverage_at_factor": cov[f], "coverage_at_1": cov[1.0],
                                         "crps_ratio_calibrated_to_uncalibrated": ratio,
                                         "crps_version": "calibrated" if ratio < 1 else "uncalibrated"}
-    (Path(out) / "calibration.json").write_text(json.dumps(result, indent=1) + "\n")
+    (Path(out) / ("calibration_once.json" if once else "calibration.json")).write_text(json.dumps(result, indent=1) + "\n")
     print(json.dumps(result, indent=1))
 
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("stage", choices=["select", "calibrate"])
     ap.add_argument("--rows", required=True); ap.add_argument("--selection"); ap.add_argument("--out", required=True)
-    ap.add_argument("--skip-kappa-check", action="store_true", help="small tests on a subset only"); a = ap.parse_args()
+    ap.add_argument("--skip-kappa-check", action="store_true", help="small tests on a subset only")
+    ap.add_argument("--once", action="store_true", help="count each Oxford and Meuse task once (deduplicated factor-setting rule)")
+    a = ap.parse_args()
     global SKIP_KAPPA_CHECK
     SKIP_KAPPA_CHECK = a.skip_kappa_check
     Path(a.out).mkdir(parents=True, exist_ok=True)
-    select(a.rows, a.out) if a.stage == "select" else calibrate(a.rows, a.selection, a.out)
+    select(a.rows, a.out) if a.stage == "select" else calibrate(a.rows, a.selection, a.out, once=a.once)
 
 
 if __name__ == "__main__":

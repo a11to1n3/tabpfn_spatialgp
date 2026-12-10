@@ -44,6 +44,7 @@ DUMMY_COORDS = ("SL.125", "UL.120")                     # released with dummy co
 
 # ------------------------------------------------------------------------------------------------------------------------- methods
 KAPPA_OURS = 1.10                                     # the factor rule on the first set with its rows as stored; the study's 1.15 is the same rule with each task counted once
+KAPPA_ONCE = 1.15                                     # the same rule with each Oxford and Meuse task counted once (set_factors calibrate --once)
 GATE_N = 25                                              # the GP's mean correction (and the plug-in variant's) from 25 samples (plan_development.md)
 Z80 = 1.2815515655446004
 

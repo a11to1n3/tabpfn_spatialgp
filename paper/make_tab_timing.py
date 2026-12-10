@@ -32,9 +32,9 @@ def rows_of(m):
 
 out = [r"\begin{table}[!htbp]", r"\centering",
        r"\caption{\textbf{Computing time per split} (exploratory; Section~\ref{sec:disc-limitations}). Median and $10$--$90\,\%$ range"
-       r" over $" + str(len(R)) + r"$ splits; ratio: median over splits of the method's time divided by TabPFN's. TabPFN-KpR's"
-       r" leave-one-out kriging failed on $" + str(len(R) - len(rows_of("TabPFN-KpR"))) + r"$ splits with $n = 5$, left out. WH was timed with the five fold fits, which its correlogram, taken from the development fields, does not need on a new field.}",
-       r"\label{tab:timing}", r"\footnotesize", r"\setlength{\tabcolsep}{4pt}",
+       r" over $" + str(len(R)) + r"$ splits (SOC, one repeat per $n$) on the $20$ factor-setting fields (one GPU for TabPFN, one CPU thread for the rest; model loading excluded); ratio is the median over splits of each method's time divided by TabPFN's. TabPFN-KpR's row excludes its $" + str(len(R) - len(rows_of("TabPFN-KpR")))
+       + r"$ failed splits ($n = 5$). WH's time includes $5$ fold fits and an R correlogram fit unneeded with the fixed development-field correlogram; R-based times (WH, block RK, TabPFN-KpR) include $0.67$\,s for R startup.}",
+       r"\label{tab:timing}", r"\scriptsize", r"\setlength{\tabcolsep}{4pt}", r"\renewcommand{\arraystretch}{0.95}",
        r"\begin{tabular}{@{}lrlrrr@{}}", r"\toprule",
        r"Method & TabPFN fits & In R & Median (s) & $10$--$90\,\%$ (s) & Ratio \\", r"\midrule"]
 for m in METHODS:

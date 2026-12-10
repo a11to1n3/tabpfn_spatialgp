@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Pham
     given-names: Anh-Duy
-version: 0.0.1
+version: 0.0.2
 license: MIT
 repository-code: "https://github.com/a11to1n3/tabpfn_spatialgp"
 references:
