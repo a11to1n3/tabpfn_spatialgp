@@ -8,6 +8,21 @@ authors:
 version: 0.0.2
 license: MIT
 repository-code: "https://github.com/a11to1n3/tabpfn_spatialgp"
+preferred-citation:
+  type: article
+  title: "Uncertainty estimation of zone and field soil-property means from sparse samples with TabPFN and Gaussian process regression"
+  authors:
+    - family-names: Pham
+      given-names: Anh-Duy
+    - family-names: Alain
+      given-names: Mathieu
+    - family-names: Pham
+      given-names: Dong Thanh
+    - family-names: Atzmueller
+      given-names: Martin
+  journal: "Computers and Electronics in Agriculture"
+  year: 2026
+  status: submitted
 references:
   - type: article
     title: "Accurate predictions on small data with a tabular foundation model"
